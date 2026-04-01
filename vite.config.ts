@@ -20,5 +20,31 @@ export default defineConfig(({mode}) => {
       // Do not modifyâfile watching is disabled to prevent flickering during agent edits.
       hmr: process.env.DISABLE_HMR !== 'true',
     },
+    build: {
+      rollupOptions: {
+        output: {
+          manualChunks(id) {
+            if (id.includes('node_modules/leaflet') || id.includes('node_modules/react-leaflet')) {
+              return 'leaflet';
+            }
+            if (/node_modules\/react(\/|$)/.test(id) || id.includes('node_modules/react-dom') || id.includes('node_modules/react-router-dom')) {
+              return 'react-vendor';
+            }
+            if (id.includes('node_modules/firebase/auth')) {
+              return 'firebase-auth';
+            }
+            if (id.includes('node_modules/firebase/firestore')) {
+              return 'firebase-firestore';
+            }
+            if (id.includes('node_modules/firebase/storage')) {
+              return 'firebase-storage';
+            }
+            if (id.includes('node_modules/firebase/app')) {
+              return 'firebase-app';
+            }
+          },
+        },
+      },
+    },
   };
 });
