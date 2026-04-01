@@ -1,0 +1,4 @@
+# requirements.txt for backend/app
+# Add your backend dependencies here
+fastapi
+uvicorn
